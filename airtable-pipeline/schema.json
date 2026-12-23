@@ -1,0 +1,414 @@
+{
+  "name": "Lead Pipeline",
+  "tables": [
+    {
+      "name": "Leads",
+      "description": "Prospects scored 1-20 (fit + intent)",
+      "fields": [
+        {
+          "name": "Company Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Website",
+          "type": "url"
+        },
+        {
+          "name": "Industry",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Location",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Contact Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Contact Email",
+          "type": "email"
+        },
+        {
+          "name": "Contact Phone",
+          "type": "phoneNumber"
+        },
+        {
+          "name": "Fit Score",
+          "type": "number",
+          "description": "0-10"
+        },
+        {
+          "name": "Intent Score",
+          "type": "number",
+          "description": "0-10"
+        },
+        {
+          "name": "Total Score",
+          "type": "formula",
+          "formula": "{Fit Score} + {Intent Score}"
+        },
+        {
+          "name": "Status",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "New"
+              },
+              {
+                "name": "Contacted"
+              },
+              {
+                "name": "Qualified"
+              },
+              {
+                "name": "Won"
+              },
+              {
+                "name": "Lost"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Source",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Date Added",
+          "type": "date"
+        },
+        {
+          "name": "Notes",
+          "type": "multilineText"
+        }
+      ]
+    },
+    {
+      "name": "Email Log",
+      "description": "One record per outreach touch",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "singleLineText",
+          "description": "Subject or summary"
+        },
+        {
+          "name": "Lead",
+          "type": "multipleRecordLinks",
+          "linksTo": "Leads"
+        },
+        {
+          "name": "Direction",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Outbound"
+              },
+              {
+                "name": "Inbound"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Channel",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Email"
+              },
+              {
+                "name": "Phone"
+              },
+              {
+                "name": "Walk-In"
+              },
+              {
+                "name": "Social DM"
+              },
+              {
+                "name": "Text"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Date Sent",
+          "type": "date"
+        },
+        {
+          "name": "Follow-Up Due",
+          "type": "date",
+          "description": "Set 3-4 days out on a first touch"
+        },
+        {
+          "name": "Status",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Todo"
+              },
+              {
+                "name": "In progress"
+              },
+              {
+                "name": "Done"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Notes",
+          "type": "multilineText"
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "description": "Closed clients: the handoff from sales to production",
+      "fields": [
+        {
+          "name": "Client Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Business Type",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Location",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Contact Name",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Contact Email",
+          "type": "email"
+        },
+        {
+          "name": "Contact Phone",
+          "type": "phoneNumber"
+        },
+        {
+          "name": "Package",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Launch Kit"
+              },
+              {
+                "name": "Monthly Management"
+              },
+              {
+                "name": "One-Off Post"
+              },
+              {
+                "name": "Custom"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Client Status",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Onboarding"
+              },
+              {
+                "name": "Active"
+              },
+              {
+                "name": "Paused"
+              },
+              {
+                "name": "Former"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Start Date",
+          "type": "date"
+        },
+        {
+          "name": "Questionnaire Sent",
+          "type": "checkbox"
+        },
+        {
+          "name": "Questionnaire Received",
+          "type": "checkbox"
+        },
+        {
+          "name": "Brand Notes",
+          "type": "multilineText"
+        },
+        {
+          "name": "Monthly Value",
+          "type": "currency"
+        },
+        {
+          "name": "Original Lead",
+          "type": "multipleRecordLinks",
+          "linksTo": "Leads"
+        }
+      ]
+    },
+    {
+      "name": "Content Calendar",
+      "description": "One record per post",
+      "fields": [
+        {
+          "name": "Post Title",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Client",
+          "type": "multipleRecordLinks",
+          "linksTo": "Clients"
+        },
+        {
+          "name": "Platform",
+          "type": "multipleSelects",
+          "options": {
+            "choices": [
+              {
+                "name": "Instagram"
+              },
+              {
+                "name": "Facebook"
+              },
+              {
+                "name": "TikTok"
+              },
+              {
+                "name": "YouTube"
+              },
+              {
+                "name": "LinkedIn"
+              },
+              {
+                "name": "Google Business"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Content Type",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Reel/Video"
+              },
+              {
+                "name": "Image Post"
+              },
+              {
+                "name": "Carousel"
+              },
+              {
+                "name": "Story"
+              },
+              {
+                "name": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Post Date",
+          "type": "date"
+        },
+        {
+          "name": "Post Status",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Idea"
+              },
+              {
+                "name": "In Production"
+              },
+              {
+                "name": "Ready for Review"
+              },
+              {
+                "name": "Approved/Scheduled"
+              },
+              {
+                "name": "Posted"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Caption",
+          "type": "multilineText"
+        },
+        {
+          "name": "File Location",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Notes",
+          "type": "multilineText"
+        }
+      ]
+    },
+    {
+      "name": "Sales Objectives",
+      "description": "Targets the Monday brief scores against",
+      "fields": [
+        {
+          "name": "Objective",
+          "type": "singleLineText"
+        },
+        {
+          "name": "Cadence",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "name": "Weekly"
+              },
+              {
+                "name": "Monthly"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Target",
+          "type": "number"
+        },
+        {
+          "name": "Unit",
+          "type": "singleLineText"
+        },
+        {
+          "name": "How It's Measured",
+          "type": "multilineText"
+        },
+        {
+          "name": "Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Notes",
+          "type": "multilineText"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Objective,Cadence,Target,Unit,How It's Measured,Active,Notes
+Add new scored leads,Weekly,10,leads,Leads with Date Added in the current week,TRUE,
+First-touch outreach,Weekly,15,touches,Email Log entries this week with Direction = Outbound that are a first contact,TRUE,About 3 per weekday
+Follow up with non-responders,Weekly,5,follow-ups,Email Log follow-ups to leads contacted 3+ days ago with no reply,TRUE,
+Book discovery calls,Weekly,2,calls,Calendar events with a lead this week; move the lead to Qualified,TRUE,
+Close new clients,Monthly,1,clients,New records in Clients this month,TRUE,Raise it once the first few land
+Collect revenue,Monthly,1000,dollars,Invoices marked Paid in the invoice tracker this month,TRUE,Raise it as packages stack
